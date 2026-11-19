@@ -1,0 +1,12 @@
+/workspaces/ecommerce/Common/bin/Debug/net10.0/Common.deps.json
+/workspaces/ecommerce/Common/bin/Debug/net10.0/Common.dll
+/workspaces/ecommerce/Common/bin/Debug/net10.0/Common.pdb
+/workspaces/ecommerce/Common/obj/Debug/net10.0/Common.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/ecommerce/Common/obj/Debug/net10.0/Common.AssemblyInfoInputs.cache
+/workspaces/ecommerce/Common/obj/Debug/net10.0/Common.AssemblyInfo.cs
+/workspaces/ecommerce/Common/obj/Debug/net10.0/Common.csproj.CoreCompileInputs.cache
+/workspaces/ecommerce/Common/obj/Debug/net10.0/Common.sourcelink.json
+/workspaces/ecommerce/Common/obj/Debug/net10.0/Common.dll
+/workspaces/ecommerce/Common/obj/Debug/net10.0/refint/Common.dll
+/workspaces/ecommerce/Common/obj/Debug/net10.0/Common.pdb
+/workspaces/ecommerce/Common/obj/Debug/net10.0/ref/Common.dll

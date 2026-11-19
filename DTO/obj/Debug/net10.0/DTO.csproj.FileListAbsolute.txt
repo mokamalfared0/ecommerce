@@ -1,0 +1,16 @@
+/workspaces/ecommerce/DTO/bin/Debug/net10.0/DTO.deps.json
+/workspaces/ecommerce/DTO/bin/Debug/net10.0/DTO.dll
+/workspaces/ecommerce/DTO/bin/Debug/net10.0/DTO.pdb
+/workspaces/ecommerce/DTO/bin/Debug/net10.0/DAL.dll
+/workspaces/ecommerce/DTO/bin/Debug/net10.0/DAL.pdb
+/workspaces/ecommerce/DTO/obj/Debug/net10.0/DTO.csproj.AssemblyReference.cache
+/workspaces/ecommerce/DTO/obj/Debug/net10.0/DTO.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/ecommerce/DTO/obj/Debug/net10.0/DTO.AssemblyInfoInputs.cache
+/workspaces/ecommerce/DTO/obj/Debug/net10.0/DTO.AssemblyInfo.cs
+/workspaces/ecommerce/DTO/obj/Debug/net10.0/DTO.csproj.CoreCompileInputs.cache
+/workspaces/ecommerce/DTO/obj/Debug/net10.0/DTO.sourcelink.json
+/workspaces/ecommerce/DTO/obj/Debug/net10.0/DTO.csproj.Up2Date
+/workspaces/ecommerce/DTO/obj/Debug/net10.0/DTO.dll
+/workspaces/ecommerce/DTO/obj/Debug/net10.0/refint/DTO.dll
+/workspaces/ecommerce/DTO/obj/Debug/net10.0/DTO.pdb
+/workspaces/ecommerce/DTO/obj/Debug/net10.0/ref/DTO.dll

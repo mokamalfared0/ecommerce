@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <Compile Include="../Banner.cs" Link="Entities/Banner.cs" />
+    <Compile Include="../Brand.cs" Link="Entities/Brand.cs" />
+    <Compile Include="../Category.cs" Link="Entities/Category.cs" />
+    <Compile Include="../Color.cs" Link="Entities/Color.cs" />
+    <Compile Include="../EcommerceDbContext.cs" Link="EcommerceDbContext.cs" />
+    <Compile Include="../NewsletterSubscriber.cs" Link="Entities/NewsletterSubscriber.cs" />
+    <Compile Include="../Order.cs" Link="Entities/Order.cs" />
+    <Compile Include="../OrderItem.cs" Link="Entities/OrderItem.cs" />
+    <Compile Include="../Product.cs" Link="Entities/Product.cs" />
+    <Compile Include="../ProductImage.cs" Link="Entities/ProductImage.cs" />
+    <Compile Include="../ProductColor.cs" Link="Entities/ProductColor.cs" />
+    <Compile Include="../ProductSize.cs" Link="Entities/ProductSize.cs" />
+    <Compile Include="../ProductTag.cs" Link="Entities/ProductTag.cs" />
+    <Compile Include="../ProductVariant.cs" Link="Entities/ProductVariant.cs" />
+    <Compile Include="../Promotion.cs" Link="Entities/Promotion.cs" />
+    <Compile Include="../PromotionProduct.cs" Link="Entities/PromotionProduct.cs" />
+    <Compile Include="../Size.cs" Link="Entities/Size.cs" />
+    <Compile Include="../Tag.cs" Link="Entities/Tag.cs" />
+    <Compile Include="../User.cs" Link="Entities/User.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.12" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
