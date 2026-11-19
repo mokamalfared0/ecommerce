@@ -1,0 +1,314 @@
+@Ecommerce.Api_HostAddress = http://localhost:5242
+
+### Banner
+GET {{Ecommerce.Api_HostAddress}}/Banner
+Accept: application/json
+
+###
+POST {{Ecommerce.Api_HostAddress}}/Banner
+Content-Type: application/json
+
+{
+  "title": "Summer collection",
+  "subtitle": "New arrivals",
+  "imageUrl": "https://example.com/banner.jpg",
+  "buttonText": "Shop now",
+  "buttonUrl": "/products",
+  "isActive": true,
+  "displayOrder": 1
+}
+
+###
+GET {{Ecommerce.Api_HostAddress}}/Banner/1
+Accept: application/json
+
+###
+PUT {{Ecommerce.Api_HostAddress}}/Banner
+Content-Type: application/json
+
+{
+  "bannerId": 1,
+  "title": "Summer collection updated",
+  "subtitle": "New arrivals",
+  "imageUrl": "https://example.com/banner.jpg",
+  "buttonText": "Shop now",
+  "buttonUrl": "/products",
+  "isActive": true,
+  "displayOrder": 1
+}
+
+###
+DELETE {{Ecommerce.Api_HostAddress}}/Banner/1
+
+### Order
+GET {{Ecommerce.Api_HostAddress}}/Order
+Accept: application/json
+
+###
+POST {{Ecommerce.Api_HostAddress}}/Order
+Content-Type: application/json
+
+{
+  "userId": null,
+  "shippingFullName": "API Test Customer",
+  "shippingPhone": "+15555550123",
+  "shippingAddress": "123 Test Street",
+  "subtotal": 49.99,
+  "shippingCost": 5.00,
+  "totalAmount": 54.99,
+  "status": "Pending",
+  "notes": "API test order"
+}
+
+###
+GET {{Ecommerce.Api_HostAddress}}/Order/1
+Accept: application/json
+
+###
+PUT {{Ecommerce.Api_HostAddress}}/Order
+Content-Type: application/json
+
+{
+  "orderId": 1,
+  "userId": null,
+  "shippingFullName": "API Test Customer Updated",
+  "shippingPhone": "+15555550123",
+  "shippingAddress": "123 Test Street",
+  "subtotal": 49.99,
+  "shippingCost": 5.00,
+  "totalAmount": 54.99,
+  "status": "Processing",
+  "notes": "Updated API test order"
+}
+
+###
+DELETE {{Ecommerce.Api_HostAddress}}/Order/1
+
+### Category
+GET {{Ecommerce.Api_HostAddress}}/Category
+Accept: application/json
+
+###
+POST {{Ecommerce.Api_HostAddress}}/Category
+Content-Type: application/json
+
+{
+  "categoryName": "API Test Category",
+  "isActive": true
+}
+
+###
+GET {{Ecommerce.Api_HostAddress}}/Category/1
+Accept: application/json
+
+###
+PUT {{Ecommerce.Api_HostAddress}}/Category
+Content-Type: application/json
+
+{
+  "categoryId": 1,
+  "categoryName": "API Test Category Updated",
+  "isActive": true
+}
+
+###
+DELETE {{Ecommerce.Api_HostAddress}}/Category/1
+
+### Color
+GET {{Ecommerce.Api_HostAddress}}/Color
+Accept: application/json
+
+###
+POST {{Ecommerce.Api_HostAddress}}/Color
+Content-Type: application/json
+
+{
+  "name": "API Test Blue",
+  "hexCode": "#3366CC",
+  "cssClass": "blue"
+}
+
+###
+GET {{Ecommerce.Api_HostAddress}}/Color/1
+Accept: application/json
+
+###
+PUT {{Ecommerce.Api_HostAddress}}/Color
+Content-Type: application/json
+
+{
+  "colorId": 1,
+  "name": "API Test Blue Updated",
+  "hexCode": "#3366CC",
+  "cssClass": "blue"
+}
+
+###
+DELETE {{Ecommerce.Api_HostAddress}}/Color/1
+
+### Newsletter
+GET {{Ecommerce.Api_HostAddress}}/Newsletter
+Accept: application/json
+
+###
+POST {{Ecommerce.Api_HostAddress}}/Newsletter
+Content-Type: application/json
+
+{
+  "email": "newsletter-test@example.com"
+}
+
+###
+GET {{Ecommerce.Api_HostAddress}}/Newsletter/1
+Accept: application/json
+
+###
+PUT {{Ecommerce.Api_HostAddress}}/Newsletter
+Content-Type: application/json
+
+{
+  "subscriberId": 1,
+  "email": "newsletter-test-updated@example.com",
+  "isActive": true
+}
+
+###
+DELETE {{Ecommerce.Api_HostAddress}}/Newsletter/1
+
+### Promotion
+GET {{Ecommerce.Api_HostAddress}}/Promotion
+Accept: application/json
+
+###
+POST {{Ecommerce.Api_HostAddress}}/Promotion
+Content-Type: application/json
+
+{
+  "promotionName": "API Test Promotion",
+  "discountPercent": 15,
+  "startDate": "2026-01-01",
+  "endDate": "2026-12-31",
+  "isActive": true
+}
+
+###
+GET {{Ecommerce.Api_HostAddress}}/Promotion/1
+Accept: application/json
+
+###
+PUT {{Ecommerce.Api_HostAddress}}/Promotion
+Content-Type: application/json
+
+{
+  "promotionId": 1,
+  "promotionName": "API Test Promotion Updated",
+  "discountPercent": 20,
+  "startDate": "2026-01-01",
+  "endDate": "2026-12-31",
+  "isActive": true
+}
+
+###
+DELETE {{Ecommerce.Api_HostAddress}}/Promotion/1
+
+### Size
+GET {{Ecommerce.Api_HostAddress}}/Size
+Accept: application/json
+
+###
+POST {{Ecommerce.Api_HostAddress}}/Size
+Content-Type: application/json
+
+{
+  "sizeName": "3XL",
+  "isActive": true
+}
+
+###
+GET {{Ecommerce.Api_HostAddress}}/Size/1
+Accept: application/json
+
+###
+PUT {{Ecommerce.Api_HostAddress}}/Size
+Content-Type: application/json
+
+{
+  "sizeId": 1,
+  "sizeName": "4XL",
+  "isActive": true
+}
+
+###
+DELETE {{Ecommerce.Api_HostAddress}}/Size/1
+
+### Tag
+GET {{Ecommerce.Api_HostAddress}}/Tag
+Accept: application/json
+
+###
+POST {{Ecommerce.Api_HostAddress}}/Tag
+Content-Type: application/json
+
+{
+  "name": "API Test Tag",
+  "description": "Tag created for API testing",
+  "cssClass": "test",
+  "isActive": true
+}
+
+###
+GET {{Ecommerce.Api_HostAddress}}/Tag/1
+Accept: application/json
+
+###
+PUT {{Ecommerce.Api_HostAddress}}/Tag
+Content-Type: application/json
+
+{
+  "tagId": 1,
+  "name": "API Test Tag Updated",
+  "description": "Updated API test tag",
+  "cssClass": "test",
+  "isActive": true
+}
+
+###
+DELETE {{Ecommerce.Api_HostAddress}}/Tag/1
+
+### User
+GET {{Ecommerce.Api_HostAddress}}/User
+Accept: application/json
+
+###
+POST {{Ecommerce.Api_HostAddress}}/User
+Content-Type: application/json
+
+{
+  "email": "user-test@example.com",
+  "fullName": "API Test User",
+  "phone": "+15555550123",
+  "address": "123 Test Street",
+  "isActive": true
+}
+
+###
+GET {{Ecommerce.Api_HostAddress}}/User/1
+Accept: application/json
+
+###
+PUT {{Ecommerce.Api_HostAddress}}/User
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "email": "user-test-updated@example.com",
+  "fullName": "API Test User Updated",
+  "phone": "+15555550123",
+  "address": "123 Test Street",
+  "isActive": true
+}
+
+###
+DELETE {{Ecommerce.Api_HostAddress}}/User/1
+
+###

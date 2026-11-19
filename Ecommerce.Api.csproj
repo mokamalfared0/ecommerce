@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Common/**/*.cs;DTO/**/*.cs;Service/**/*.cs;Services/PRODUCT/**/*.cs;DAL/**/*.cs;Banner.cs;Brand.cs;Category.cs;Color.cs;EcommerceDbContext.cs;NewsletterSubscriber.cs;Order.cs;OrderItem.cs;Product.cs;ProductImage.cs;ProductColor.cs;ProductSize.cs;ProductTag.cs;ProductVariant.cs;Promotion.cs;PromotionProduct.cs;Size.cs;Tag.cs;User.cs" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.12" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+    <ProjectReference Include="Common\Common.csproj" />
+    <ProjectReference Include="DAL\DAL.csproj" />
+    <ProjectReference Include="DTO\DTO.csproj" />
+    <ProjectReference Include="Service\Brand\Brand.csproj" />
+    <ProjectReference Include="Services\PRODUCT\PRODUCT.csproj" />
+  </ItemGroup>
+
+</Project>
