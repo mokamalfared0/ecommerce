@@ -1,0 +1,13 @@
+/workspaces/ecommerce/DAL/bin/Debug/net10.0/DAL.deps.json
+/workspaces/ecommerce/DAL/bin/Debug/net10.0/DAL.dll
+/workspaces/ecommerce/DAL/bin/Debug/net10.0/DAL.pdb
+/workspaces/ecommerce/DAL/obj/Debug/net10.0/DAL.csproj.AssemblyReference.cache
+/workspaces/ecommerce/DAL/obj/Debug/net10.0/DAL.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/ecommerce/DAL/obj/Debug/net10.0/DAL.AssemblyInfoInputs.cache
+/workspaces/ecommerce/DAL/obj/Debug/net10.0/DAL.AssemblyInfo.cs
+/workspaces/ecommerce/DAL/obj/Debug/net10.0/DAL.csproj.CoreCompileInputs.cache
+/workspaces/ecommerce/DAL/obj/Debug/net10.0/DAL.sourcelink.json
+/workspaces/ecommerce/DAL/obj/Debug/net10.0/DAL.dll
+/workspaces/ecommerce/DAL/obj/Debug/net10.0/refint/DAL.dll
+/workspaces/ecommerce/DAL/obj/Debug/net10.0/DAL.pdb
+/workspaces/ecommerce/DAL/obj/Debug/net10.0/ref/DAL.dll
