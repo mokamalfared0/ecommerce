@@ -1,72 +1,83 @@
 # Ecommerce API
 
-An ASP.NET Core Web API targeting .NET 10.
+An ASP.NET Core Web API targeting **.NET 10**, designed with a modular architecture (`DAL`, `DTO`, `Services`, `Common`) and backed by **Entity Framework Core** with **SQLite**.
 
-## Run
+## Tech Stack & Architecture
+
+- **Framework:** ASP.NET Core Web API (.NET 10)
+- **ORM & Database:** Entity Framework Core + SQLite (`ecommerce.db`)
+- **Documentation:** Swagger / OpenAPI
+- **Solution Structure:**
+  - `Ecommerce.Api` — Controllers, endpoints, file upload handlers, and configuration
+  - `DTO` — Data Transfer Objects for clean API contracts
+  - `DAL` — Data Access Layer and `EcommerceDbContext`
+  - `Service` / `Services` — Business logic modules (e.g., `Brand`, `PRODUCT`)
+  - `Common` — Shared utilities and helpers
+
+## Getting Started
+
+### Run the Project
 
 ```bash
 dotnet run
 ```
 
-The API listens on the URL printed by `dotnet run`. Swagger UI is available at
-`/swagger` (or `/swagger/index.html`), and the OpenAPI document is at
-`/openapi/v1.json`.
+The API listens on the URL printed in the terminal by `dotnet run`.
 
-## Database
+- **Swagger UI:** `/swagger` (or `/swagger/index.html`)
+- **OpenAPI Specification:** `/openapi/v1.json`
 
-On startup, Entity Framework Core creates `ecommerce.db` in the project root,
-creates the schema for the SQL entities, and inserts the Nike, Adidas, Apple,
-and Samsung brands if they do not already exist. The existing Products API
-catalog remains in memory; its routes are not yet backed by this database.
+## Database & Seeding
 
-SQLite stores date/time values as text and does not provide SQL Server's fixed-
-precision decimal or `nvarchar(n)` types. The model uses SQLite-compatible
-columns and check constraints for date, numeric, and string-length limits.
+- On startup, **Entity Framework Core** automatically creates `ecommerce.db` in the project root, generates the schema for all SQL entities, and seeds initial brands (`Nike`, `Adidas`, `Apple`, and `Samsung`) if they do not already exist.
+- Because SQLite stores date/time values as text and does not support SQL Server's fixed-precision `decimal` or `nvarchar(n)` types, the data model uses SQLite-compatible column types along with `CHECK` constraints for date validation, numeric bounds, and string lengths.
+- **Note:** The `/api/products` endpoints are currently held in memory and reset when the application restarts; they are not yet backed by the SQLite database.
 
-## Products
+## API Endpoints
 
-- `GET /api/products` lists products.
-- `GET /api/products/{id}` gets a product.
-- `POST /api/products` creates a product.
-- `PUT /api/products/{id}` replaces a product.
-- `DELETE /api/products/{id}` deletes a product.
+### Products (In-Memory)
 
-Create and update requests accept `name`, `description`, `price`, and `stock`.
-Products are held in memory and reset when the application restarts.
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/products` | List all products |
+| `GET` | `/api/products/{id}` | Get a product by ID |
+| `POST` | `/api/products` | Create a product (`name`, `description`, `price`, `stock`) |
+| `PUT` | `/api/products/{id}` | Replace a product (`name`, `description`, `price`, `stock`) |
+| `DELETE` | `/api/products/{id}` | Delete a product |
 
-## Catalog endpoints
+### SQLite Catalog & Core Resources
 
-The following resources are stored in SQLite and support list, create, update,
-retrieve-by-ID, and delete operations:
+The following resources are stored in SQLite and support full CRUD operations:
 
-- `/Banner` (`BannerId`, `Title`, `ImageUrl`, optional subtitle/button fields,
-  `IsActive`, and `DisplayOrder`)
-- `/Category` (`CategoryId`, `CategoryName`, `IsActive`)
-- `/Color` (`ColorId`, `Name`, optional `HexCode` and `CssClass`)
-- `/Newsletter` (`SubscriberId`, `Email`, `SubscribedAt`, `IsActive`)
-- `/Order` (`OrderId`, optional `UserId`, shipping details, amounts, `Status`,
-  `OrderDate`, and optional `Notes`)
-- `/Promotion` (`PromotionId`, `PromotionName`, `DiscountPercent`, `StartDate`,
-  `EndDate`, `IsActive`)
-- `/Size` (`SizeId`, `SizeName`, `IsActive`)
-- `/Tag` (`TagId`, `Name`, optional `Description` and `CssClass`, `IsActive`)
-- `/User` (`UserId`, `Email`, `FullName`, `Phone`, `Address`, `IsActive`)
+- `/Banner` — `BannerId`, `Title`, `ImageUrl`, optional `Subtitle` / `ButtonText` / `ButtonUrl`, `IsActive`, `DisplayOrder`
+- `/Category` — `CategoryId`, `CategoryName`, `IsActive`
+- `/Color` — `ColorId`, `Name`, optional `HexCode` and `CssClass`
+- `/Newsletter` — `SubscriberId`, `Email`, `SubscribedAt`, `IsActive`
+- `/Order` — `OrderId`, optional `UserId`, shipping details, amounts, `Status`, `OrderDate`, optional `Notes`
+- `/Promotion` — `PromotionId`, `PromotionName`, `DiscountPercent`, `StartDate`, `EndDate`, `IsActive`
+- `/Size` — `SizeId`, `SizeName`, `IsActive`
+- `/Tag` — `TagId`, `Name`, optional `Description` and `CssClass`, `IsActive`
+- `/User` — `UserId`, `Email`, `FullName`, `Phone`, `Address`, `IsActive`
 
-Use `GET /Resource` and `POST /Resource` for collection operations,
-`GET /Resource/{id}` and `DELETE /Resource/{id}` for individual resources, and
-`PUT /Resource` with the resource's ID in the JSON body to update it. Create
-requests return `201 Created`; deletes return `204 No Content`. Deleting a
-newsletter subscriber unsubscribes them, and deleting a user deactivates the
-account. The complete request examples are in `Ecommerce.Api.http`.
+#### Request Conventions & Behavior
 
-Banner image uploads use `POST /api/Upload/banner` as `multipart/form-data`
-with `file` and `imageName` fields. JPG, JPEG, PNG, and GIF files up to 5 MB
-are accepted and saved under `images/banners`. The image name may contain
-letters, numbers, hyphens, and underscores; existing files are not overwritten.
+- **Collection & Item Routes:** Use `GET /Resource` and `POST /Resource` for collection operations, `GET /Resource/{id}` and `DELETE /Resource/{id}` for individual resources, and `PUT /Resource` (passing the resource ID in the JSON body) for updates.
+- **HTTP Status Codes:** Create requests return `201 Created`; delete requests return `204 No Content`.
+- **Domain Rules:** Deleting a newsletter subscriber unsubscribes them (`IsActive = false`), and deleting a user deactivates their account.
+- **HTTP Test File:** Complete ready-to-run request examples are available in `Ecommerce.Api.http`.
 
-Product image uploads use `POST /api/Upload/product` with `multipart/form-data`
-fields `image`, `image_name`, and `product_id`. The product ID must identify an
-existing database product. JPG, JPEG, PNG, and GIF files up to 5 MB are saved
-under `images/products/{product_id}` and associated with the product in the
-`ProductImages` table. The response includes the product ID, image name, and
-image URL (for example, `/images/products/1/front-view.jpg`).
+## File Uploads
+
+### Banner Images
+
+- **Endpoint:** `POST /api/Upload/banner`
+- **Content-Type:** `multipart/form-data`
+- **Form Fields:** `file`, `imageName`
+- **Details:** Accepts `JPG`, `JPEG`, `PNG`, and `GIF` files up to **5 MB** and saves them under `images/banners`. `imageName` may contain letters, numbers, hyphens, and underscores; existing files are not overwritten.
+
+### Product Images
+
+- **Endpoint:** `POST /api/Upload/product`
+- **Content-Type:** `multipart/form-data`
+- **Form Fields:** `image`, `image_name`, `product_id`
+- **Details:** `product_id` must reference an existing product in the database. Accepts `JPG`, `JPEG`, `PNG`, and `GIF` files up to **5 MB**, saves them under `images/products/{product_id}`, associates them in the `ProductImages` table, and returns the product ID, image name, and image URL (e.g., `/images/products/1/front-view.jpg`).
